@@ -26,8 +26,11 @@ export const manifest: TemplateManifest = {
       title: "Logo and watermark",
       fields: [
         { key: "business.logo", label: "Business logo", type: "image", full: true },
+        { key: "extras.heading", label: "Heading under logo", type: "textarea", full: true,
+  placeholder: "e.g. City of Alachua Planning and Community Development" },
         { key: "extras.showWatermark", label: "Show logo as faded watermark", type: "checkbox", full: true },
         { key: "extras.watermarkOpacity", label: "Watermark strength", type: "range", min: 2, max: 20, step: 1, full: true, showIf: { key: "extras.showWatermark", equals: true } },
+        
       ],
     },
     {

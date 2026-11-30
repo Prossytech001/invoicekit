@@ -24,11 +24,18 @@ export default function FormalFeeCenteredTemplate({ data, totals, accent }: Temp
   return (
     <div
       className="relative isolate text-[13px] leading-relaxed text-gray-900"
-      style={{ minHeight: 1123, padding: "48px 56px", fontFamily: "Roboto, Arial, Helvetica, sans-serif" }}
+      style={{
+  minHeight: 1123,
+  padding: "48px 56px",
+  fontFamily: "Roboto, Arial, Helvetica, sans-serif",
+  overflowWrap: "anywhere",
+  wordBreak: "break-word",
+  whiteSpace: "pre-line",
+}}
     >
       {/* Watermark (the user's logo, faded) */}
       {business.logo && extras.showWatermark !== false && (
-       <div data-watermark className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
+        <div data-watermark className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={business.logo}
@@ -44,37 +51,44 @@ export default function FormalFeeCenteredTemplate({ data, totals, accent }: Temp
           // eslint-disable-next-line @next/next/no-img-element
           <img src={business.logo} alt="Logo" style={{ maxWidth: 260, maxHeight: 90, objectFit: "contain" }} />
         )}
-        <div className="mt-6 text-[40px] font-light leading-none tracking-wide" style={{ color: accent }}>INVOICE</div>
-        {extras.subject ? <div className="mt-3 text-[13px] italic text-gray-500">{String(extras.subject)}</div> : null}
+        {extras.heading ? (
+          <div className="wrap-text mt-5 max-w-[640px] text-[20px] font-medium uppercase leading-snug tracking-wide text-gray-800">
+            {String(extras.heading)}
+          </div>
+        ) : null}
+        {extras.subject ? (
+          <div className="wrap-text mt-2 max-w-[560px] text-[13px] italic text-gray-400">{String(extras.subject)}</div>
+        ) : null}
+        <div className="mt-5 text-[40px] font-light leading-none tracking-wide" style={{ color: accent }}>INVOICE</div>
       </div>
       <div className="mt-6 h-[3px]" style={{ background: accent }} />
 
       {/* From / To / details */}
-      <div className="mt-5 grid grid-cols-[1.1fr_1.1fr_0.9fr] gap-6">
-        <div>
+      <div className="mt-5 grid grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)] gap-6">
+        <div className="min-w-0">
           <Label>From</Label>
-          <div className="mt-1 font-bold"><Val v={business.name} ph="Your business name" /></div>
-          <div className="whitespace-pre-line text-gray-700">{business.address}</div>
-          {contact && <div className="mt-1 whitespace-pre-line text-gray-700">{contact}</div>}
+          <div className="wrap-text mt-1 font-bold"><Val v={business.name} ph="Your business name" /></div>
+          <div className="wrap-text text-gray-700">{business.address}</div>
+          {contact && <div className="wrap-text mt-1 text-gray-700">{contact}</div>}
         </div>
-        <div>
+        <div className="min-w-0">
           <Label>To</Label>
-          <div className="mt-1 font-bold"><Val v={customer.name} ph="Client name" /></div>
-          <div className="whitespace-pre-line text-gray-700">{customer.address}</div>
-          {customer.phone && <div className="text-gray-700">Phone: {customer.phone}</div>}
-          {customer.email && <div className="text-gray-700">Email: {customer.email}</div>}
+          <div className="wrap-text mt-1 font-bold"><Val v={customer.name} ph="Client name" /></div>
+          <div className="wrap-text text-gray-700">{customer.address}</div>
+          {customer.phone && <div className="wrap-text text-gray-700">Phone: {customer.phone}</div>}
+          {customer.email && <div className="wrap-text text-gray-700">Email: {customer.email}</div>}
         </div>
-        <div className="space-y-2 text-right">
-          <div><Label>Invoice no.</Label><div className="font-bold"><Val v={invoice.number} ph="INV-0001" /></div></div>
+        <div className="min-w-0 space-y-2 text-right">
+          <div><Label>Invoice no.</Label><div className="wrap-text font-bold"><Val v={invoice.number} ph="INV-0001" /></div></div>
           <div><Label>Invoice date</Label><div className="font-bold">{fmtDate(invoice.issueDate) || "-"}</div></div>
-          <div><Label>Due date</Label><div className="font-bold">{due || "-"}</div></div>
-          {invoice.paymentMethod && <div><Label>Payment method</Label><div className="font-bold">{invoice.paymentMethod}</div></div>}
+          <div><Label>Due date</Label><div className="wrap-text font-bold">{due || "-"}</div></div>
+          {invoice.paymentMethod && <div><Label>Payment method</Label><div className="wrap-text font-bold">{invoice.paymentMethod}</div></div>}
         </div>
       </div>
 
       {/* Itemization */}
       <div className="mt-8 text-[12px] font-semibold uppercase tracking-wide text-gray-500">Itemization</div>
-      <table className="mt-2 w-full border-collapse">
+      <table className="mt-2 w-full table-fixed border-collapse">
         <thead>
           <tr style={{ background: accent }} className="text-[13px] text-white">
             <th className="px-3 py-2.5 text-left font-medium">Description</th>
@@ -84,7 +98,7 @@ export default function FormalFeeCenteredTemplate({ data, totals, accent }: Temp
         <tbody>
           {items.map((it, i) => (
             <tr key={it.id} className="border-b border-gray-200 align-top" style={{ background: i % 2 ? "#f3f4f8" : "transparent", breakInside: "avoid" }}>
-              <td className="whitespace-pre-line px-3 py-2.5"><Val v={it.description} ph="Item description" /></td>
+              <td className="wrap-text px-3 py-2.5"><Val v={it.description} ph="Item description" /></td>
               <td className="px-3 py-2.5 text-right">{money(totals.lineTotals[it.id] ?? 0)}</td>
             </tr>
           ))}
@@ -110,18 +124,18 @@ export default function FormalFeeCenteredTemplate({ data, totals, accent }: Temp
       {payment.details && (
         <div className="mt-8" style={{ breakInside: "avoid" }}>
           <Label>Account details for payment</Label>
-          <div className="mt-1 whitespace-pre-line">{payment.details}</div>
+          <div className="wrap-text mt-1">{payment.details}</div>
         </div>
       )}
 
       {invoice.notes && (
         <div className="mt-8" style={{ breakInside: "avoid" }}>
           <Label>Notes</Label>
-          <div className="mt-1 whitespace-pre-line text-[12px] leading-5 text-gray-700">{invoice.notes}</div>
+          <div className="wrap-text mt-1 text-[12px] leading-5 text-gray-700">{invoice.notes}</div>
         </div>
       )}
 
-           {extras.showSignature ? <SignatureBlock extras={extras} variant="stacked" /> : null}
+      {extras.showSignature ? <SignatureBlock extras={extras} variant="stacked" /> : null}
     </div>
   );
 }

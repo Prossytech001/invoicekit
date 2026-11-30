@@ -97,3 +97,12 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; color: v
   .reveal { opacity: 1; transform: none; transition: none; }
   * { transition: none !important; }
 }
+
+
+.wrap-text {
+  white-space: pre-line;        /* keeps real line breaks, collapses pasted extra spaces */
+  overflow-wrap: anywhere;      /* breaks long unbroken strings */
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
